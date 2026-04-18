@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌌 SmartTest - Білім Порталы</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 30%, #0f0f3a 60%, #16213e 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+    position: relative;
+  }
+
+  /* ===== MILKY WAY BACKGROUND ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+      radial-gradient(ellipse at 20% 80%, rgba(120, 80, 200, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(70, 130, 220, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(100, 100, 255, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== STARS ===== */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle linear infinite;
+    box-shadow: 0 0 10px 2px rgba(255,255,255,0.3);
+  }
+  .star.large {
+    width: 3px; height: 3px;
+    box-shadow: 0 0 15px 4px rgba(173, 216, 230, 0.6);
+  }
+  .star.shooting {
+    width: 4px; height: 2px;
+    background: linear-gradient(90deg, #fff, transparent);
+    animation: shooting 3s linear infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  @keyframes shooting {
+    0% { transform: translateX(0) translateY(0) rotate(45deg); opacity: 1; }
+    100% { transform: translateX(-300px) translateY(300px) rotate(45deg); opacity: 0; }
+  }
+
+  /* ===== PARTICLES (DUST) ===== */
+  .particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0.2;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.2; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(10, 10, 46, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(100, 150, 255, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  }
+  .navbar .logo {
+    font-size: 1.8em;
+    font-weight: 900;
+    background: linear-gradient(90deg, #7b68ee, #9370db, #4169e1, #1e90ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    text-shadow: 0 0 20px rgba(100, 150, 255, 0.4);
+  }
+  .navbar .nav-links {
+    display: flex;
+    gap: 12px;
+  }
+  .navbar .nav-links button {
+    background: rgba(100, 150, 255, 0.15);
+    border: 1px solid rgba(100, 150, 255, 0.3);
+    color: #e6e6ff;
+    padding: 8px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9em;
+    transition: all 0.3s;
+  }
+  .navbar .nav-links button:hover {
+    background: rgba(100, 150, 255, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px rgba(100, 150, 255, 0.4);
+    border-color: rgba(150, 200, 255, 0.6);
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    display: none;
+    padding: 100px 20px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+    animation: fadeIn 0.6s ease;
+  }
+  .section.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== HOME PAGE ===== */
+  .home-hero {
+    text-align: center;
+    padding: 60px 0;
+  }
+  .home-hero h1 {
+    font-size: 3em;
+    font-weight: 900;
+    background: linear-gradient(90deg, #7b68ee, #9370db, #4169e1, #1e90ff, #87ceeb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    animation: shimmer 4s ease infinite;
+    background-size: 300% 100%;
+    text-shadow: 0 0 30px rgba(100, 150, 255, 0.3);
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .home-hero p {
+    font-size: 1.2em;
+    color: rgba(230, 230, 255, 0.75);
+    margin-bottom: 40px;
+  }
+
+  .characters-home {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+  }
+  .char-card {
+    width: 150px;
+    text-align: center;
+    padding: 20px;
+    background: rgba(100, 150, 255, 0.08);
+    border-radius: 20px;
+    border: 1px solid rgba(100, 150, 255, 0.25);
+    transition: all 0.3s;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+  .char-card:hover {
+    transform: translateY(-10px);
+    background: rgba(100, 150, 255, 0.18);
+    box-shadow: 0 12px 40px rgba(100, 150, 255, 0.35);
+    border-color: rgba(150, 200, 255, 0.5);
+  }
+  .char-avatar {
+    font-size: 4em;
+    margin-bottom: 10px;
+    display: block;
+    animation: bounce 2s ease infinite;
+    filter: drop-shadow(0 0 10px rgba(150, 200, 255, 0.4));
+  }
+  .char-card:nth-child(2) .char-avatar { animation-delay: 0.3s; }
+  .char-card:nth-child(3) .char-avatar { animation-delay: 0.6s; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .char-name {
+    font-weight: 800;
+    font-size: 1em;
+    margin-bottom: 5px;
+    color: #fff;
+  }
+  .char-role {
+    font-size: 0.8em;
+    color: rgba(200, 220, 255, 0.6);
+  }
+  .char-hint {
+    font-size: 0.7em;
+    color: rgba(150, 200, 255, 0.7);
+    margin-top: 8px;
+    padding: 4px 10px;
+    background: rgba(100, 150, 255, 0.15);
+    border-radius: 12px;
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+  }
+  .char-card:hover .char-hint {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .test-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 0 10px;
+  }
+  .test-card {
+    background: rgba(100, 150, 255, 0.08);
+    border: 1px solid rgba(100, 150, 255, 0.25);
+    border-radius: 25px;
+    padding: 35px 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .test-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, transparent, rgba(100, 150, 255, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .test-card:hover::before { opacity: 1; }
+  .test-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(150, 200, 255, 0.6);
+    box-shadow: 0 15px 50px rgba(100, 150, 255, 0.35);
+  }
+  .test-card .icon {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    display: block;
+    filter: drop-shadow(0 0 15px rgba(150, 200, 255, 0.5));
+  }
+  .test-card h3 {
+    font-size: 1.3em;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .test-card p {
+    font-size: 0.9em;
+    color: rgba(200, 220, 255, 0.7);
+  }
+  .test-card .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 0.75em;
+    font-weight: 700;
+    margin-top: 12px;
+  }
+  .badge-purple { background: rgba(123, 104, 238, 0.25); color: #9370db; border: 1px solid rgba(147, 112, 219, 0.4); }
+  .badge-blue { background: rgba(65, 105, 225, 0.25); color: #6495ed; border: 1px solid rgba(100, 149, 237, 0.4); }
+  .badge-green { background: rgba(30, 144, 255, 0.25); color: #87ceeb; border: 1px solid rgba(135, 206, 235, 0.4); }
+  .badge-orange { background: rgba(255, 140, 0, 0.2); color: #ffa500; border: 1px solid rgba(255, 165, 0, 0.3); }
+
+  /* ===== QUIZ PAGE ===== */
+  .quiz-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .quiz-header h2 {
+    font-size: 2em;
+    font-weight: 900;
+    margin-bottom: 5px;
+    background: linear-gradient(90deg, #9370db, #4169e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .quiz-header .subtitle {
+    color: rgba(200, 220, 255, 0.7);
+  }
+
+  .progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(100, 150, 255, 0.15);
+    border-radius: 10px;
+    margin-bottom: 30px;
+    overflow: hidden;
+    border: 1px solid rgba(100, 150, 255, 0.2);
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #7b68ee, #9370db, #4169e1);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 15px rgba(100, 150, 255, 0.4);
+  }
+
+  .question-card {
+    background: rgba(100, 150, 255, 0.08);
+    border: 1px solid rgba(100, 150, 255, 0.25);
+    border-radius: 25px;
+    padding: 35px;
+    margin-bottom: 25px;
+    animation: slideIn 0.5s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .question-number {
+    display: inline-block;
+    background: linear-gradient(135deg, #7b68ee, #4169e1);
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    box-shadow: 0 0 15px rgba(100, 150, 255, 0.3);
+  }
+  .question-text {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 25px;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .option {
+    background: rgba(100, 150, 255, 0.08);
+    border: 2px solid rgba(100, 150, 255, 0.25);
+    border-radius: 15px;
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1em;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #e6e6ff;
+  }
+  .option:hover {
+    background: rgba(100, 150, 255, 0.2);
+    border-color: rgba(150, 200, 255, 0.6);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(100, 150, 255, 0.25);
+  }
+  .option.selected {
+    background: rgba(123, 104, 238, 0.25);
+    border-color: #9370db;
+    box-shadow: 0 0 20px rgba(147, 112, 219, 0.3);
+  }
+  .option.correct {
+    background: rgba(0, 200, 100, 0.2);
+    border-color: #00c864;
+    box-shadow: 0 0 20px rgba(0, 200, 100, 0.3);
+  }
+  .option.wrong {
+    background: rgba(255, 80, 80, 0.2);
+    border-color: #ff5050;
+    box-shadow: 0 0 20px rgba(255, 80, 80, 0.3);
+  }
+  .option-letter {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: rgba(100, 150, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+    border: 1px solid rgba(150, 200, 255, 0.4);
+  }
+
+  /* Text input */
+  .text-input {
+    width: 100%;
+    background: rgba(100, 150, 255, 0.1);
+    border: 2px solid rgba(100, 150, 255, 0.3);
+    border-radius: 15px;
+    padding: 15px 20px;
+    color: #fff;
+    font-size: 1em;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    transition: all 0.3s;
+    outline: none;
+  }
+  .text-input:focus {
+    border-color: #9370db;
+    background: rgba(100, 150, 255, 0.18);
+    box-shadow: 0 0 25px rgba(147, 112, 219, 0.35);
+  }
+  .text-input::placeholder { color: rgba(200, 220, 255, 0.4); }
+
+  /* ===== CHARACTER COMMENT ===== */
+  .character-comment {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 15px 20px;
+    background: rgba(100, 150, 255, 0.06);
+    border-radius: 20px;
+    border-left: 4px solid;
+    animation: commentPop 0.4s ease;
+    border: 1px solid rgba(100, 150, 255, 0.2);
+  }
+  @keyframes commentPop {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .character-comment.good { border-color: #00c864; box-shadow: 0 0 20px rgba(0, 200, 100, 0.15); }
+  .character-comment.bad { border-color: #ff5050; box-shadow: 0 0 20px rgba(255, 80, 80, 0.15); }
+  .character-comment.neutral { border-color: #4169e1; box-shadow: 0 0 20px rgba(65, 105, 225, 0.15); }
+  .comment-avatar {
+    font-size: 2.5em;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(150, 200, 255, 0.4));
+  }
+  .comment-bubble {
+    position: relative;
+    background: rgba(100, 150, 255, 0.12);
+    padding: 12px 18px;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 0.95em;
+    line-height: 1.4;
+    color: #e6e6ff;
+    border: 1px solid rgba(150, 200, 255, 0.3);
+  }
+  .comment-bubble::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 8px solid rgba(100, 150, 255, 0.12);
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    padding: 12px 35px;
+    border: none;
+    border-radius: 25px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #7b68ee, #4169e1);
+    color: #fff;
+    box-shadow: 0 5px 25px rgba(100, 150, 255, 0.4);
+    border: 1px solid rgba(150, 200, 255, 0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(100, 150, 255, 0.6);
+    border-color: rgba(180, 220, 255, 0.7);
+  }
+  .btn-secondary {
+    background: rgba(100, 150, 255, 0.15);
+    color: #e6e6ff;
+    border: 1px solid rgba(100, 150, 255, 0.35);
+  }
+  .btn-secondary:hover {
+    background: rgba(100, 150, 255, 0.3);
+    transform: translateY(-2px);
+    border-color: rgba(150, 200, 255, 0.6);
+  }
+  .btn-success {
+    background: linear-gradient(135deg, #00c864, #00a854);
+    color: #fff;
+    box-shadow: 0 5px 25px rgba(0, 200, 100, 0.35);
+  }
+  .btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(0, 200, 100, 0.5);
+  }
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+  .btn-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 25px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== RESULTS ===== */
+  .results-card {
+    background: rgba(100, 150, 255, 0.08);
+    border: 1px solid rgba(100, 150, 255, 0.25);
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+  .results-card .big-emoji {
+    font-size: 5em;
+    margin-bottom: 15px;
+    display: block;
+    animation: bounce 1.5s ease infinite;
+    filter: drop-shadow(0 0 20px rgba(150, 200, 255, 0.5));
+  }
+  .results-card h2 {
+    font-size: 2em;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+  .score-display {
+    font-size: 4em;
+    font-weight: 900;
+    background: linear-gradient(90deg, #7b68ee, #9370db, #4169e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 20px 0;
+    text-shadow: 0 0 30px rgba(100, 150, 255, 0.4);
+  }
+  .score-label {
+    color: rgba(200, 220, 255, 0.75);
+    font-size: 1.1em;
+  }
+
+  /* ===== TEACHER PANEL ===== */
+  .login-card {
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(100, 150, 255, 0.08);
+    border: 1px solid rgba(100, 150, 255, 0.25);
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+  .login-card .lock-icon {
+    font-size: 4em;
+    margin-bottom: 15px;
+    display: block;
+    filter: drop-shadow(0 0 15px rgba(150, 200, 255, 0.4));
+  }
+  .login-card h2 {
+    margin-bottom: 25px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* Grade filter tabs */
+  .grade-tabs {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+  }
+  .grade-tab {
+    padding: 10px 25px;
+    background: rgba(100, 150, 255, 0.15);
+    border: 2px solid rgba(100, 150, 255, 0.3);
+    border-radius: 25px;
+    color: #e6e6ff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .grade-tab:hover, .grade-tab.active {
+    background: linear-gradient(135deg, #7b68ee, #4169e1);
+    border-color: rgba(150, 200, 255, 0.7);
+    box-shadow: 0 5px 20px rgba(100, 150, 255, 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* Teacher helper tools */
+  .teacher-tools {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .tool-btn {
+    padding: 8px 16px;
+    background: rgba(100, 150, 255, 0.12);
+    border: 1px solid rgba(100, 150, 255, 0.3);
+    border-radius: 15px;
+    color: #e6e6ff;
+    font-size: 0.85em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tool-btn:hover {
+    background: rgba(100, 150, 255, 0.28);
+    border-color: rgba(150, 200, 255, 0.6);
+    transform: translateY(-2px);
+  }
+
+  /* Search box */
+  .search-box {
+    max-width: 300px;
+    margin: 0 auto 20px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 12px 20px 12px 40px;
+    background: rgba(100, 150, 255, 0.1);
+    border: 2px solid rgba(100, 150, 255, 0.3);
+    border-radius: 25px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95em;
+    transition: all 0.3s;
+  }
+  .search-box input:focus {
+    outline: none;
+    border-color: #9370db;
+    box-shadow: 0 0 20px rgba(147, 112, 219, 0.3);
+  }
+  .search-box::before {
+    content: '🔍';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1em;
+  }
+
+  .results-table-container {
+    overflow-x: auto;
+    margin-top: 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(100, 150, 255, 0.2);
+    background: rgba(100, 150, 255, 0.05);
+  }
+  .results-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+  }
+  .results-table th {
+    background: linear-gradient(135deg, rgba(123, 104, 238, 0.3), rgba(65, 105, 225, 0.3));
+    padding: 14px 15px;
+    text-align: left;
+    font-weight: 800;
+    white-space: nowrap;
+    color: #fff;
+    border-bottom: 2px solid rgba(150, 200, 255, 0.3);
+  }
+  .results-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(100, 150, 255, 0.15);
+    white-space: nowrap;
+    color: #e6e6ff;
+  }
+  .results-table tr:hover td {
+    background: rgba(100, 150, 255, 0.12);
+  }
+  .results-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(200, 220, 255, 0.5);
+  }
+  .empty-state .empty-icon {
+    font-size: 4em;
+    margin-bottom: 15px;
+    display: block;
+    filter: drop-shadow(0 0 15px rgba(150, 200, 255, 0.3));
+  }
+
+  .stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+  .stat-card {
+    background: rgba(100, 150, 255, 0.08);
+    border: 1px solid rgba(100, 150, 255, 0.25);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .stat-card:hover {
+    transform: translateY(-3px);
+    background: rgba(100, 150, 255, 0.15);
+    box-shadow: 0 8px 25px rgba(100, 150, 255, 0.25);
+  }
+  .stat-card .stat-icon { font-size: 2em; margin-bottom: 5px; }
+  .stat-card .stat-value { font-size: 1.8em; font-weight: 900; color: #fff; }
+  .stat-card .stat-label { font-size: 0.8em; color: rgba(200, 220, 255, 0.65); }
+
+  /* Class filter dropdown */
+  .class-filter {
+    margin: 0 auto 20px;
+    max-width: 200px;
+  }
+  .class-filter select {
+    width: 100%;
+    padding: 10px 15px;
+    background: rgba(100, 150, 255, 0.12);
+    border: 2px solid rgba(100, 150, 255, 0.3);
+    border-radius: 15px;
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s;
+  }
+  .class-filter select:focus {
+    border-color: #9370db;
+    box-shadow: 0 0 20px rgba(147, 112, 219, 0.3);
+  }
+  .class-filter select option {
+    background: #1a1a4e;
+    color: #fff;
+  }
+
+  /* Average score bar */
+  .avg-score-bar {
+    height: 6px;
+    background: rgba(100, 150, 255, 0.2);
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .avg-score-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00c864, #00a854);
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  /* ===== HELPER MODAL STYLES ===== */
+  .helper-modal {
+    text-align: left;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+  .helper-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(100, 150, 255, 0.3);
+  }
+  .helper-avatar {
+    font-size: 3em;
+    filter: drop-shadow(0 0 15px rgba(150, 200, 255, 0.5));
+  }
+  .helper-title {
+    font-size: 1.4em;
+    font-weight: 800;
+    color: #fff;
+  }
+  .helper-subtitle {
+    color: rgba(200, 220, 255, 0.7);
+    font-size: 0.95em;
+  }
+  .helper-content {
+    color: rgba(230, 230, 255, 0.9);
+    line-height: 1.6;
+  }
+  .helper-tip {
+    background: rgba(100, 150, 255, 0.12);
+    border-left: 3px solid #9370db;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 0 12px 12px 0;
+    font-size: 0.95em;
+  }
+  .helper-tip.important {
+    border-left-color: #00c864;
+    background: rgba(0, 200, 100, 0.12);
+  }
+  .helper-tip.warning {
+    border-left-color: #ffd700;
+    background: rgba(255, 215, 0, 0.12);
+  }
+  .helper-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: rgba(100, 150, 255, 0.2);
+    border: 1px solid rgba(100, 150, 255, 0.4);
+    border-radius: 15px;
+    color: #e6e6ff;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 5px 5px 5px 0;
+    transition: all 0.3s;
+    font-size: 0.9em;
+  }
+  .helper-btn:hover {
+    background: rgba(100, 150, 255, 0.35);
+    transform: translateY(-2px);
+  }
+
+  /* ===== CONFETTI ===== */
+  .confetti-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+  }
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .home-hero h1 { font-size: 2em; }
+    .navbar { padding: 10px 15px; }
+    .navbar .logo { font-size: 1.3em; }
+    .navbar .nav-links button { padding: 6px 12px; font-size: 0.8em; }
+    .question-card { padding: 20px; }
+    .results-card { padding: 25px; }
+    .characters-home { gap: 15px; }
+    .char-card { width: 120px; padding: 15px; }
+    .grade-tabs { flex-direction: column; align-items: center; }
+    .grade-tab { width: 100%; max-width: 250px; }
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(10, 10, 46, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: linear-gradient(135deg, #1a1a4e, #2d2b65);
+    border: 1px solid rgba(100, 150, 255, 0.35);
+    border-radius: 25px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    animation: modalPop 0.4s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .shake { animation: shake 0.5s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-10px); }
+    40% { transform: translateX(10px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  .glow { animation: glow 1.5s ease infinite alternate; }
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 5px rgba(100, 150, 255, 0.3)); }
+    to { filter: drop-shadow(0 0 25px rgba(100, 150, 255, 0.65)); }
+  }
+
+  /* Delete button */
+  .delete-btn {
+    background: rgba(255, 80, 80, 0.2);
+    border: 1px solid rgba(255, 80, 80, 0.4);
+    color: #ff8a8a;
+    padding: 5px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.8em;
+    transition: all 0.3s;
+  }
+  .delete-btn:hover {
+    background: rgba(255, 80, 80, 0.45);
+    border-color: rgba(255, 100, 100, 0.7);
+  }
+
+  .clear-all-btn {
+    background: rgba(255, 80, 80, 0.15);
+    border: 1px solid rgba(255, 80, 80, 0.35);
+    color: #ff8a8a;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.9em;
+    transition: all 0.3s;
+    margin-top: 20px;
+  }
+  .clear-all-btn:hover {
+    background: rgba(255, 80, 80, 0.35);
+    transform: translateY(-2px);
+  }
+
+  /* Export success toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #00c864, #00a854);
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-weight: 700;
+    box-shadow: 0 10px 40px rgba(0, 200, 100, 0.4);
+    z-index: 3000;
+    animation: slideInRight 0.4s ease, fadeOut 0.4s ease 2.6s forwards;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  @keyframes slideInRight {
+    from { transform: translateX(150px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes fadeOut {
+    to { opacity: 0; transform: translateY(-20px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- STARS BACKGROUND -->
+<div class="stars" id="stars"></div>
+
+<!-- PARTICLES -->
+<div class="particles" id="particles"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo" onclick="showSection('home')">🌌 SmartTest</div>
+  <div class="nav-links">
+    <button onclick="showSection('home')">🏠 Басты бет</button>
+    <button onclick="showSection('teacher')">🔐 Мұғалім</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="section active" id="home">
+  <div class="home-hero">
+    <h1>✨ Білім Әлеміне Қош Келдің! ✨</h1>
+    <p>Тест таңда, біліміңді тексер, жұлдыздай жарқыра! 🚀</p>
+
+    <div class="characters-home">
+      <div class="char-card" onclick="openHelper('aigul')">
+        <span class="char-avatar">👩‍🏫</span>
+        <div class="char-name">Айгүл</div>
+        <div class="char-role">Математика</div>
+        <div class="char-hint">💬 Көмек сұрау</div>
+      </div>
+      <div class="char-card" onclick="openHelper('daryn')">
+        <span class="char-avatar">🧙‍♂️</span>
+        <div class="char-name">Дарын</div>
+        <div class="char-role">Диагностика</div>
+        <div class="char-hint">💬 Көмек сұрау</div>
+      </div>
+      <div class="char-card" onclick="openHelper('tulki')">
+        <span class="char-avatar">🦊</span>
+        <div class="char-name">Түлкі</div>
+        <div class="char-role">Көмекші</div>
+        <div class="char-hint">💬 Көмек сұрау</div>
+      </div>
+    </div>
+
+    <div class="test-cards">
+      <div class="test-card" onclick="startQuiz('diagnostic')">
+        <span class="icon">🧠</span>
+        <h3>Диагностикалық тест</h3>
+        <p>Оқушы туралы ақпарат: аты, жасы, қызығушылығы</p>
+        <span class="badge badge-purple">Міндетті</span>
+      </div>
+      <div class="test-card" onclick="startQuiz('math5')">
+        <span class="icon">📐</span>
+        <h3>Математика — 5 сынып</h3>
+        <p>5-сынып математика білім деңгейі</p>
+        <span class="badge badge-blue">5 сынып</span>
+      </div>
+      <div class="test-card" onclick="startQuiz('math6')">
+        <span class="icon">📊</span>
+        <h3>Математика — 6 сынып</h3>
+        <p>6-сынып математика білім деңгейі</p>
+        <span class="badge badge-green">6 сынып</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div class="section" id="quiz">
+  <div class="quiz-header">
+    <h2 id="quizTitle"></h2>
+    <p class="subtitle" id="quizSubtitle"></p>
+  </div>
+  <div class="progress-bar-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <div id="questionContainer"></div>
+  <div class="btn-group">
+    <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" style="display:none">⬅️ Алдыңғы</button>
+    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Келесі ➡️</button>
+  </div>
+  <div id="characterComment"></div>
+</div>
+
+<!-- RESULTS SECTION -->
+<div class="section" id="results">
+  <div class="results-card" id="resultsCard"></div>
+  <div class="btn-group">
+    <button class="btn btn-primary" onclick="showSection('home')">🏠 Басты бетке</button>
+    <button class="btn btn-secondary" onclick="showSection('teacher')">🔐 Нәтижелер</button>
+  </div>
+</div>
+
+<!-- TEACHER LOGIN -->
+<div class="section" id="teacher">
+  <div class="login-card" id="teacherLogin">
+    <span class="lock-icon">🔐</span>
+    <h2>Мұғалім Панелі</h2>
+    <p style="color:rgba(200,220,255,0.6); margin-bottom:20px;">Құпия сөзді енгізіңіз</p>
+    <input type="password" class="text-input" id="teacherPassword" placeholder="Құпия сөз..." style="text-align:center; margin-bottom:20px;">
+    <button class="btn btn-primary" onclick="loginTeacher()">🔓 Кіру</button>
+    <p style="color:rgba(200,220,255,0.4); margin-top:15px; font-size:0.8em;">Құпия сөз: <b style="color:#9370db">teacher2024</b></p>
+  </div>
+  
+  <div id="teacherPanel" style="display:none">
+    <h2 style="text-align:center; margin-bottom:5px;">📋 Мұғалім Панелі</h2>
+    <p style="text-align:center; color:rgba(200,220,255,0.6); margin-bottom:20px;">Оқушы нәтижелерін басқару</p>
+    
+    <!-- Grade Filter Tabs -->
+    <div class="grade-tabs">
+      <div class="grade-tab active" onclick="filterByGrade('all', this)">📊 Барлығы</div>
+      <div class="grade-tab" onclick="filterByGrade('math5', this)">📐 5-сынып</div>
+      <div class="grade-tab" onclick="filterByGrade('math6', this)">📊 6-сынып</div>
+      <div class="grade-tab" onclick="filterByGrade('diagnostic', this)">🧠 Диагностика</div>
+    </div>
+    
+    <!-- Teacher Helper Tools -->
+    <div class="teacher-tools">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Оқушы аты..." oninput="searchStudents()">
+      </div>
+      <button class="tool-btn" onclick="exportResults()">📥 CSV экспорт</button>
+      <button class="tool-btn" onclick="copyStats()">📋 Көшіру</button>
+      <button class="tool-btn" onclick="showAverageChart()">📈 График</button>
+    </div>
+    
+    <!-- Class Filter -->
+    <div class="class-filter">
+      <select id="classFilter" onchange="filterByClass()">
+        <option value="all">Барлық сыныптар</option>
+        <option value="5А">5А</option>
+        <option value="5Б">5Б</option>
+        <option value="6А">6А</option>
+        <option value="6Б">6Б</option>
+      </select>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="stat-cards" id="statCards"></div>
+    
+    <!-- Results Table -->
+    <div class="results-table-container" id="resultsTableContainer"></div>
+    
+    <div style="text-align:center">
+      <button class="clear-all-btn" onclick="clearAllResults()">🗑️ Барлық нәтижелерді жою</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<!-- CONFETTI -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script>
+// ===== CREATE STARS =====
+function createStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    if (Math.random() > 0.85) star.classList.add('large');
+    if (Math.random() > 0.97) {
+      star.classList.add('shooting');
+      star.style.top = Math.random() * 30 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 10 + 's';
+    } else {
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      star.style.animationDelay = Math.random() * 5 + 's';
+    }
+    container.appendChild(star);
+  }
+}
+createStars();
+
+// ===== PARTICLES =====
+function createParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['#9370db','#4169e1','#87ceeb','#7b68ee','#e6e6ff'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = (Math.random() * 20 + 15) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// ===== QUIZ DATA =====
+const quizData = {
+  diagnostic: {
+    title: "🧠 Диагностикалық тест",
+    subtitle: "Оқушы туралы ақпарат жинау",
+    character: { avatar: "🧙‍♂️", name: "Дарын" },
+    questions: [
+      { type: "text", label: "📝 Аты-жөніңіз:", placeholder: "Мысалы: Айгерім Серікқызы", key: "name" },
+      { type: "number", label: "🎂 Жасыңыз:", placeholder: "Мысалы: 11", key: "age" },
+      { type: "text", label: "🏫 Сыныбыңыз:", placeholder: "Мысалы: 5А", key: "class" },
+      { type: "select", label: "⭐ Ең сүйікті пәніңіз:", options: ["Математика", "Қазақ тілі", "Ағылшын тілі", "Тарих", "Физика", "Биология", "Сурет", "Музыка", "Дене шынықтыру"], key: "favoriteSubject" },
+      { type: "select", label: "🎯 Бос уақытта не істегенді ұнатасыз?", options: ["Кітап оқу", "Спорт", "Ойын ойнау", "Сурет салу", "Музыка тыңдау", "Достармен жүру", "Компьютер"], key: "hobby" },
+      { type: "select", label: "📈 Өз білім деңгейіңізді қалай бағалайсыз?", options: ["Өте жақсы", "Жақсы", "Орташа", "Төмен"], key: "selfAssessment" },
+      { type: "text", label: "🚀 Болашақта кім болғың келеді?", placeholder: "Мысалы: Дәрігер, Бағдарламашы...", key: "dream" }
+    ],
+    comments: {
+      good: ["🌟 Тамаша! Сен өте дарынды екенсің!", "💪 Керемет! Жолың болсын!", "🎉 Bravo! Сенің болашағың жарық!", "🔥 От! Мен сенің потенциалыңды көріп тұрмын!"],
+      neutral: ["🤔 Қызық! Тағы көп нәрсе үйренуге болады!", "💭 Жақсы бастама! Алға!"],
+      bad: ["💪 Уайымдама! Әрқашан жақсартуға болады!", "🌱 Әр күн — жаңа мүмкіндік!"]
+    }
+  },
+  math5: {
+    title: "📐 Математика — 5 сынып",
+    subtitle: "5-сынып білім деңгейін тексеру",
+    character: { avatar: "👩‍🏫", name: "Айгүл" },
+    questions: [
+      { question: "245 + 378 = ?", options: ["613", "623", "633", "643"], correct: 1 },
+      { question: "1000 − 467 = ?", options: ["533", "543", "633", "537"], correct: 0 },
+      { question: "36 × 7 = ?", options: ["242", "252", "262", "272"], correct: 1 },
+      { question: "144 ÷ 12 = ?", options: ["11", "12", "13", "14"], correct: 1 },
+      { question: "Қабырғасы 5 см шаршының периметрі неше см?", options: ["10 см", "15 см", "20 см", "25 см"], correct: 2 },
+      { question: "2³ = ?", options: ["4", "6", "8", "16"], correct: 2 },
+      { question: "3/4 + 1/4 = ?", options: ["1", "2/4", "4/8", "1/2"], correct: 0 },
+      { question: "x + 15 = 40. x = ?", options: ["15", "20", "25", "30"], correct: 2 },
+      { question: "1 км = ? метр", options: ["100 м", "500 м", "1000 м", "10000 м"], correct: 2 },
+      { question: "Тіктөртбұрыштың ұзындығы 8 см, ені 5 см. Ауданы неше см²?", options: ["13 см²", "26 см²", "40 см²", "80 см²"], correct: 2 }
+    ],
+    comments: {
+      good: ["🌟 Математика генийі! Тамаша!", "🎯 Дәл жауап! Сен өте ақылдысың!", "🔥 Жарайсың! Математика — сенің күшің!", "💎 Алтын жауап! Керемет!"],
+      neutral: ["🤔 Жақсы! Бірақ тағы жаттығу керек!", "💪 Жаман емес! Алға!"],
+      bad: ["📚 Уайымдама! Көбірек жаттығу керек!", "🌱 Әр қате — бұл үйрену мүмкіндігі!"]
+    }
+  },
+  math6: {
+    title: "📊 Математика — 6 сынып",
+    subtitle: "6-сынып білім деңгейін тексеру",
+    character: { avatar: "👩‍🏫", name: "Айгүл" },
+    questions: [
+      { question: "−5 + 12 = ?", options: ["−7", "7", "17", "−17"], correct: 1 },
+      { question: "3/5 × 2/3 = ?", options: ["6/15", "2/5", "5/8", "1/3"], correct: 1 },
+      { question: "2x − 6 = 14. x = ?", options: ["8", "10", "4", "12"], correct: 1 },
+      { question: "−3 × (−4) = ?", options: ["−12", "12", "−7", "7"], correct: 1 },
+      { question: "25%-ы 15 болатын сан қандай?", options: ["45", "50", "60", "75"], correct: 2 },
+      { question: "Шеңбер радиусы 7 см. Ұзындығы неше см? (π ≈ 22/7)", options: ["22 см", "44 см", "154 см", "28 см"], correct: 1 },
+      { question: "|−9| = ?", options: ["−9", "9", "0", "18"], correct: 1 },
+      { question: "2/3 : 4/5 = ?", options: ["8/15", "5/6", "10/12", "3/5"], correct: 1 },
+      { question: "Бір бұрышы 60°, екіншісі 80°. Үшінші бұрышы неше градус?", options: ["30°", "40°", "50°", "60°"], correct: 1 },
+      { question: "5² − 3² = ?", options: ["4", "8", "16", "34"], correct: 2 }
+    ],
+    comments: {
+      good: ["🏆 6-сынып деңгейінде тамаша нәтиже!", "🧠 Сен математиканы жақсы білесің!", "⭐ Керемет! Болашақ математик!", "🎓 Жоғары деңгей! Мақтан етемін!"],
+      neutral: ["📖 Жақсы! Тағы жаттығу пайдалы!", "💡 Негіздері бар, дамыту керек!"],
+      bad: ["📚 6-сынып материалын қайталау керек!", "💪 Қиын емес! Күнделікті жаттығу!"]
+    }
+  }
+};
+
+// ===== HELPER DATA =====
+const helperData = {
+  aigul: {
+    avatar: "👩‍🏫",
+    name: "Айгүл",
+    role: "Математика мұғалімі",
+    tips: [
+      { text: "📐 <b>Шаршы периметрі:</b> P = 4 × a", type: "important" },
+      { text: "📊 <b>Тіктөртбұрыш ауданы:</b> S = a × b", type: "important" },
+      { text: "💡 Есепті шығармас бұрын, берілгендерді жазып ал!", type: "tip" },
+      { text: "⚠️ Бөлшектерді қосқанда, бөлімдерін теңестір!", type: "warning" },
+      { text: "✨ Көбейту кестесін жаттап алсаң, есептеу оңай болады!", type: "tip" }
+    ],
+    actions: [
+      { label: "🔢 Көбейту кестесі", action: "showMultiplicationTable" },
+      { label: "📏 Формулалар", action: "showFormulas" },
+      { label: "❓ Есеп сұрау", action: "askMathQuestion" }
+    ]
+  },
+  daryn: {
+    avatar: "🧙‍♂️",
+    name: "Дарын",
+    role: "Оқу стратегиясы",
+    tips: [
+      { text: "🧠 <b>Жадты дамыту:</b> Күнделікті 10 минут қайталау жаса!", type: "important" },
+      { text: "⏰ <b>Уақытты жоспарла:</b> 25 минут оқы, 5 минут демал (Помодоро)", type: "tip" },
+      { text: "📝 <b>Конспект жаз:</b> Өз сөзіңмен жазсаң, жадында сақталады!", type: "important" },
+      { text: "💪 <b>Күмәнданба:</b> Қате жасау — бұл үйренудің бөлігі!", type: "warning" },
+      { text: "🎯 <b>Мақсат қой:</b> Кіші мақсаттардан үлкен жетістікке жет!", type: "tip" }
+    ],
+    actions: [
+      { label: "📅 Оқу жоспары", action: "showStudyPlan" },
+      { label: "🎮 Ойын арқылы үйрену", action: "showLearningGames" },
+      { label: "💭 Мотивация", action: "showMotivation" }
+    ]
+  },
+  tulki: {
+    avatar: "🦊",
+    name: "Түлкі",
+    role: "Жылдам көмекші",
+    tips: [
+      { text: "🚀 <b>Тест бастау:</b> Үй бетінен тест таңда → 'Бастау' бас", type: "important" },
+      { text: "✅ <b>Жауап беру:</b> Нұсқаны басып таңда немесе жауапты жаз", type: "tip" },
+      { text: "🔄 <b>Алдыңғы сұрақ:</b> 'Алдыңғы' түймесімен қайта оралуға болады", type: "tip" },
+      { text: "📊 <b>Нәтиже:</b> Тест аяқталған соң балыңызды көресіз!", type: "important" },
+      { text: "🔐 <b>Мұғалім панелі:</b> Құпия сөз: teacher2024", type: "warning" }
+    ],
+    actions: [
+      { label: "❓ Жиі сұралатын сұрақтар", action: "showFAQ" },
+      { label: "⚙️ Баптаулар", action: "showSettings" },
+      { label: "📞 Байланыс", action: "showContact" }
+    ]
+  }
+};
+
+// ===== STATE =====
+let currentQuiz = null;
+let currentQuestionIndex = 0;
+let answers = {};
+let quizStartTime = null;
+let currentGradeFilter = 'all';
+let currentClassFilter = 'all';
+
+// ===== NAVIGATION =====
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'teacher' && document.getElementById('teacherPanel').style.display === 'block') {
+    loadTeacherPanel();
+  }
+}
+
+// ===== START QUIZ =====
+function startQuiz(quizId) {
+  currentQuiz = quizId;
+  currentQuestionIndex = 0;
+  answers = {};
+  quizStartTime = new Date();
+  const data = quizData[quizId];
+  document.getElementById('quizTitle').textContent = data.title;
+  document.getElementById('quizSubtitle').textContent = data.subtitle;
+  showSection('quiz');
+  renderQuestion();
+}
+
+// ===== RENDER QUESTION =====
+function renderQuestion() {
+  const data = quizData[currentQuiz];
+  const q = data.questions[currentQuestionIndex];
+  const total = data.questions.length;
+  const progress = ((currentQuestionIndex) / total) * 100;
+  document.getElementById('progressBar').style.width = progress + '%';
+
+  const container = document.getElementById('questionContainer');
+  let html = '';
+
+  if (q.type === 'text' || q.type === 'number') {
+    const val = answers[q.key] || '';
+    html = `<div class="question-card"><span class="question-number">Сұрақ ${currentQuestionIndex + 1} / ${total}</span>
+      <div class="question-text">${q.label}</div>
+      <input type="${q.type}" class="text-input" id="answerInput" placeholder="${q.placeholder}" value="${val}" 
+        oninput="saveTextAnswer('${q.key}', this.value)" autocomplete="off"></div>`;
+  } else if (q.type === 'select') {
+    const selected = answers[q.key] || '';
+    html = `<div class="question-card"><span class="question-number">Сұрақ ${currentQuestionIndex + 1} / ${total}</span>
+      <div class="question-text">${q.label}</div><div class="options">
+      ${q.options.map((opt, i) => `<div class="option ${selected === opt ? 'selected' : ''}" onclick="selectOption('${q.key}', '${opt}', this)">
+        <span class="option-letter">${String.fromCharCode(65 + i)}</span><span>${opt}</span></div>`).join('')}</div></div>`;
+  } else {
+    const selected = answers['q' + currentQuestionIndex];
+    html = `<div class="question-card"><span class="question-number">Сұрақ ${currentQuestionIndex + 1} / ${total}</span>
+      <div class="question-text">${q.question}</div><div class="options">
+      ${q.options.map((opt, i) => `<div class="option ${selected === i ? 'selected' : ''}" onclick="selectAnswer(${i}, this)">
+        <span class="option-letter">${String.fromCharCode(65 + i)}</span><span>${opt}</span></div>`).join('')}</div></div>`;
+  }
+  container.innerHTML = html;
+  if (q.type === 'text' || q.type === 'number') setTimeout(() => document.getElementById('answerInput')?.focus(), 300);
+  document.getElementById('prevBtn').style.display = currentQuestionIndex > 0 ? 'inline-flex' : 'none';
+  document.getElementById('nextBtn').textContent = currentQuestionIndex === total - 1 ? '✅ Аяқтау' : 'Келесі ➡️';
+  document.getElementById('characterComment').innerHTML = '';
+}
+
+function saveTextAnswer(key, value) { answers[key] = value; }
+function selectOption(key, value, el) {
+  answers[key] = value;
+  el.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function selectAnswer(index, el) {
+  answers['q' + currentQuestionIndex] = index;
+  el.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function nextQuestion() {
+  const data = quizData[currentQuiz];
+  const q = data.questions[currentQuestionIndex];
+  const total = data.questions.length;
+  
+  if ((q.type === 'text' || q.type === 'number') && (!answers[q.key] || answers[q.key].trim() === '')) {
+    showModal('⚠️', 'Жауапты жазыңыз!', 'Бос қалдыруға болмайды'); return;
+  }
+  if (q.type === 'select' && !answers[q.key]) {
+    showModal('⚠️', 'Нұсқаны таңдаңыз!', 'Бір нұсқаны таңдау керек'); return;
+  }
+  if (q.correct !== undefined && answers['q' + currentQuestionIndex] === undefined) {
+    showModal('⚠️', 'Жауапты таңдаңыз!', 'Бір нұсқаны таңдау керек'); return;
+  }
+  
+  if (q.correct !== undefined) showComment(q);
+  
+  if (currentQuestionIndex < total - 1) {
+    currentQuestionIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function prevQuestion() {
+  if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); }
+}
+
+function showComment(q) {
+  const data = quizData[currentQuiz];
+  const char = data.character;
+  const isCorrect = answers['q' + currentQuestionIndex] === q.correct;
+  const comments = isCorrect ? data.comments.good : data.comments.bad;
+  const comment = comments[Math.floor(Math.random() * comments.length)];
+  const cls = isCorrect ? 'good' : 'bad';
+  document.getElementById('characterComment').innerHTML = `<div class="character-comment ${cls}">
+    <span class="comment-avatar">${char.avatar}</span>
+    <div class="comment-bubble"><b>${char.name}:</b><br>${comment}</div></div>`;
+}
+
+// ===== FINISH QUIZ =====
+function finishQuiz() {
+  const data = quizData[currentQuiz];
+  const total = data.questions.length;
+  let correct = 0, score = 0;
+
+  if (currentQuiz === 'diagnostic') {
+    saveResult('diagnostic', { ...answers, score: '—', correct: '—', total: '—', percentage: '—' });
+    showSection('results');
+    document.getElementById('resultsCard').innerHTML = `<span class="big-emoji">🎉</span>
+      <h2>Рахмет, ${answers['name'] || 'Оқушы'}!</h2>
+      <p class="score-label">Диагностикалық тест аяқталды ✅</p>
+      <div style="margin-top:25px; text-align:left; background:rgba(100,150,255,0.1); padding:20px; border-radius:15px;">
+        <p><b>📝 Аты:</b> ${answers['name'] || '—'}</p><p><b>🎂 Жасы:</b> ${answers['age'] || '—'}</p>
+        <p><b>🏫 Сыныбы:</b> ${answers['class'] || '—'}</p><p><b>⭐ Сүйікті пән:</b> ${answers['favoriteSubject'] || '—'}</p>
+        <p><b>🎯 Хобби:</b> ${answers['hobby'] || '—'}</p><p><b>🚀 Арман:</b> ${answers['dream'] || '—'}</p>
+      </div>`;
+    launchConfetti();
+    return;
+  }
+
+  data.questions.forEach((q, i) => { if (answers['q' + i] === q.correct) correct++; });
+  score = Math.round((correct / total) * 100);
+  saveResult(currentQuiz, { name: answers['name'] || 'Аноним', score, correct, total, percentage: score + '%', answers: { ...answers } });
+
+  let emoji, message;
+  if (score >= 90) { emoji = '🏆'; message = 'Керемет нәтиже! Сен — гений!'; }
+  else if (score >= 70) { emoji = '🌟'; message = 'Жақсы нәтиже! Жарайсың!'; }
+  else if (score >= 50) { emoji = '💪'; message = 'Орташа нәтиже. Тағы жаттығу керек!'; }
+  else { emoji = '📚'; message = 'Көбірек жаттығу қажет! Уайымдама!'; }
+
+  showSection('results');
+  document.getElementById('resultsCard').innerHTML = `<span class="big-emoji">${emoji}</span><h2>${message}</h2>
+    <div class="score-display">${score}%</div><p class="score-label">${correct} / ${total} дұрыс жауап</p>
+    <div style="margin-top:20px;"><div class="progress-bar-container" style="max-width:300px; margin:0 auto;">
+    <div class="progress-bar" style="width:${score}%; background: linear-gradient(90deg, ${score >= 70 ? '#00c864, #00a854' : score >= 50 ? '#ffd700, #ff8c00' : '#ff5050, #ff6b6b'});"></div></div></div>
+    <div style="margin-top:25px; background:rgba(100,150,255,0.1); padding:20px; border-radius:15px; text-align:left;">
+      <h4 style="margin-bottom:10px;">📋 Жауаптар:</h4>
+      ${data.questions.map((q, i) => {
+        const userAns = answers['q' + i];
+        const isCorrect = userAns === q.correct;
+        return `<div style="margin-bottom:8px; padding:8px 12px; border-radius:10px; background:rgba(100,150,255,0.08);">
+          <b>${i + 1}. ${q.question}</b><br><span style="color:${isCorrect ? '#00c864' : '#ff5050'}">
+          ${isCorrect ? '✅' : '❌'} Сіздің жауап: ${q.options[userAns] || '—'}</span>
+          ${!isCorrect ? `<br><span style="color:#00c864">✅ Дұрыс жауап: ${q.options[q.correct]}</span>` : ''}</div>`;
+      }).join('')}</div>`;
+  if (score >= 70) launchConfetti();
+}
+
+// ===== LOCAL STORAGE =====
+function saveResult(quizType, data) {
+  const results = JSON.parse(localStorage.getItem('smarttest_results') || '[]');
+  results.push({ id: Date.now(), quizType, timestamp: new Date().toISOString(), ...data });
+  localStorage.setItem('smarttest_results', JSON.stringify(results));
+}
+function getResults() { return JSON.parse(localStorage.getItem('smarttest_results') || '[]'); }
+
+// ===== TEACHER PANEL =====
+function loginTeacher() {
+  if (document.getElementById('teacherPassword').value === 'teacher2024') {
+    document.getElementById('teacherLogin').style.display = 'none';
+    document.getElementById('teacherPanel').style.display = 'block';
+    loadTeacherPanel();
+  } else {
+    document.getElementById('teacherPassword').classList.add('shake');
+    setTimeout(() => document.getElementById('teacherPassword').classList.remove('shake'), 500);
+    showModal('🔒', 'Қате құпия сөз!', 'Қайталап көріңіз');
+  }
+}
+
+function filterByGrade(grade, el) {
+  currentGradeFilter = grade;
+  document.querySelectorAll('.grade-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  loadTeacherPanel();
+}
+
+function filterByClass() {
+  currentClassFilter = document.getElementById('classFilter').value;
+  loadTeacherPanel();
+}
+
+function searchStudents() {
+  loadTeacherPanel();
+}
+
+function loadTeacherPanel() {
+  let results = getResults();
+  const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+  
+  if (currentGradeFilter !== 'all') results = results.filter(r => r.quizType === currentGradeFilter);
+  if (currentClassFilter !== 'all') results = results.filter(r => (r.class || '').toUpperCase() === currentClassFilter);
+  if (searchTerm) results = results.filter(r => (r.name || '').toLowerCase().includes(searchTerm));
+
+  results.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+  const diag = results.filter(r => r.quizType === 'diagnostic');
+  const math5 = results.filter(r => r.quizType === 'math5');
+  const math6 = results.filter(r => r.quizType === 'math6');
+
+  const avg5 = math5.length ? Math.round(math5.reduce((s, r) => s + (parseInt(r.score) || 0), 0) / math5.length) : 0;
+  const avg6 = math6.length ? Math.round(math6.reduce((s, r) => s + (parseInt(r.score) || 0), 0) / math6.length) : 0;
+
+  document.getElementById('statCards').innerHTML = `
+    <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value">${results.length}</div><div class="stat-label">Көрсетілген</div></div>
+    <div class="stat-card"><div class="stat-icon">🧠</div><div class="stat-value">${diag.length}</div><div class="stat-label">Диагностика</div></div>
+    <div class="stat-card"><div class="stat-icon">📐</div><div class="stat-value">${math5.length}</div><div class="stat-label">Мат. 5-сынып</div><div class="avg-score-bar"><div class="avg-score-fill" style="width:${avg5}%"></div></div><small>Орташа: ${avg5}%</small></div>
+    <div class="stat-card"><div class="stat-icon">📊</div><div class="stat-value">${math6.length}</div><div class="stat-label">Мат. 6-сынып</div><div class="avg-score-bar"><div class="avg-score-fill" style="width:${avg6}%"></div></div><small>Орташа: ${avg6}%</small></div>`;
+
+  if (results.length === 0) {
+    document.getElementById('resultsTableContainer').innerHTML = `<div class="empty-state"><span class="empty-icon">📭</span><h3>Нәтиже табылмады</h3><p>Фильтрлерді тексеріңіз немесе оқушылар тест тапсырсын</p></div>`;
+    return;
+  }
+
+  let html = `<table class="results-table"><thead><tr>
+    <th>📅 Уақыт</th><th>📝 Тест</th><th>👤 Аты</th><th>🏫 Сынып</th><th>⭐ Пән</th><th>📊 Нәтиже</th><th>❌</th></tr></thead><tbody>`;
+
+  results.forEach(r => {
+    const time = new Date(r.timestamp);
+    const timeStr = time.toLocaleDateString('kk-KZ') + ' ' + time.toLocaleTimeString('kk-KZ', {hour:'2-digit', minute:'2-digit'});
+    const quizNames = { diagnostic: '🧠 Диагностика', math5: '📐 Мат. 5', math6: '📊 Мат. 6' };
+    const scoreDisplay = r.score !== '—' ? r.score + '%' : '—';
+    const scoreColor = parseInt(r.score) >= 70 ? '#00c864' : parseInt(r.score) >= 50 ? '#ffd700' : '#ff5050';
+    html += `<tr><td>${timeStr}</td><td>${quizNames[r.quizType] || r.quizType}</td>
+      <td><b>${r.name || '—'}</b></td><td>${r.class || '—'}</td><td>${r.favoriteSubject || '—'}</td>
+      <td><b style="color:${scoreColor}">${scoreDisplay}</b></td>
+      <td><button class="delete-btn" onclick="deleteResult(${r.id})">🗑️</button></td></tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('resultsTableContainer').innerHTML = html;
+}
+
+function deleteResult(id) {
+  let results = getResults();
+  results = results.filter(r => r.id !== id);
+  localStorage.setItem('smarttest_results', JSON.stringify(results));
+  loadTeacherPanel();
+}
+
+function clearAllResults() {
+  if (confirm('⚠️ Барлық нәтижелерді жою? Бұл әрекетті қайтару мүмкін емес!')) {
+    localStorage.removeItem('smarttest_results');
+    loadTeacherPanel();
+    showToast('✅ Барлық нәтижелер жойылды');
+  }
+}
+
+// ===== HELPER FUNCTIONS FOR TEACHER =====
+function exportResults() {
+  const results = getResults();
+  if (results.length === 0) { showModal('📭', 'Экспорт', 'Экспорттау үшін нәтижелер жоқ'); return; }
+  
+  let csv = 'ID,Уақыт,Тест,Аты,Сынып,Сүйікті_пән,Нәтиже,Дұрыс/Барлығы\n';
+  results.forEach(r => {
+    csv += `${r.id},${new Date(r.timestamp).toLocaleString('kk-KZ')},${r.quizType},${r.name || ''},${r.class || ''},${r.favoriteSubject || ''},${r.score || ''},${r.correct || ''}/${r.total || ''}\n`;
+  });
+  
+  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `SmartTest_нәтижелер_${new Date().toISOString().slice(0,10)}.csv`;
+  link.click();
+  showToast('📥 CSV файл жүктелді!');
+}
+
+function copyStats() {
+  const results = getResults();
+  const math5 = results.filter(r => r.quizType === 'math5');
+  const math6 = results.filter(r => r.quizType === 'math6');
+  const avg5 = math5.length ? Math.round(math5.reduce((s, r) => s + (parseInt(r.score) || 0), 0) / math5.length) : 0;
+  const avg6 = math6.length ? Math.round(math6.reduce((s, r) => s + (parseInt(r.score) || 0), 0) / math6.length) : 0;
+  
+  const text = `📊 SmartTest Статистикасы:\n📐 5-сынып: ${math5.length} тест, орташа ${avg5}%\n📊 6-сынып: ${math6.length} тест, орташа ${avg6}%\n🧠 Диагностика: ${results.filter(r=>r.quizType==='diagnostic').length}\n📅 Жаңартылды: ${new Date().toLocaleString('kk-KZ')}`;
+  navigator.clipboard.writeText(text).then(() => showToast('📋 Статистика көшірілді!'));
+}
+
+function showAverageChart() {
+  const results = getResults();
+  const math5 = results.filter(r => r.quizType === 'math5').map(r => parseInt(r.score) || 0);
+  const math6 = results.filter(r => r.quizType === 'math6').map(r => parseInt(r.score) || 0);
+  
+  const avg5 = math5.length ? Math.round(math5.reduce((a,b) => a+b, 0) / math5.length) : 0;
+  const avg6 = math6.length ? Math.round(math6.reduce((a,b) => a+b, 0) / math6.length) : 0;
+  
+  showModal('📈', 'Орташа нәтижелер', `
+    <div style="display:flex; justify-content:center; gap:40px; margin:20px 0;">
+      <div style="text-align:center;"><div style="font-size:3em;">📐</div><b>5-сынып</b><br><span style="font-size:2em; color:${avg5>=70?'#00c864':avg5>=50?'#ffd700':'#ff5050'}">${avg5}%</span></div>
+      <div style="text-align:center;"><div style="font-size:3em;">📊</div><b>6-сынып</b><br><span style="font-size:2em; color:${avg6>=70?'#00c864':avg6>=50?'#ffd700':'#ff5050'}">${avg6}%</span></div>
+    </div>
+    <p style="color:rgba(200,220,255,0.7); font-size:0.9em;">Барлық тесттер: ${results.length} | 5-сынып: ${math5.length} | 6-сынып: ${math6.length}</p>
+  `);
+}
+
+function showToast(message) {
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span>✨</span>${message}`;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// ===== HELPER MODAL =====
+function openHelper(helperId) {
+  const helper = helperData[helperId];
+  if (!helper) return;
+  
+  const actionsHtml = helper.actions.map(btn => 
+    `<button class="helper-btn" onclick="${btn.action}()">${btn.label}</button>`
+  ).join('');
+  
+  const tipsHtml = helper.tips.map(tip => 
+    `<div class="helper-tip ${tip.type || ''}">${tip.text}</div>`
+  ).join('');
+  
+  document.getElementById('modalContent').innerHTML = `
+    <div class="helper-modal">
+      <div class="helper-header">
+        <span class="helper-avatar">${helper.avatar}</span>
+        <div>
+          <div class="helper-title">${helper.name}</div>
+          <div class="helper-subtitle">${helper.role}</div>
+        </div>
+      </div>
+      <div class="helper-content">
+        ${tipsHtml}
+        <div style="margin-top:20px; padding-top:15px; border-top:1px solid rgba(100,150,255,0.2);">
+          <b style="color:#fff; display:block; margin-bottom:10px;">🔧 Қосымша:</b>
+          ${actionsHtml}
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="closeModal()" style="margin-top:20px; width:100%;">
+        ✓ Түсіндім, рахмет!
+      </button>
+    </div>
+  `;
+  
+  document.getElementById('modalOverlay').classList.add('active');
+  
+  const avatar = document.querySelector('.helper-avatar');
+  if (avatar) {
+    avatar.style.animation = 'bounce 0.5s ease';
+  }
+}
+
+// ===== HELPER ACTION FUNCTIONS =====
+function showMultiplicationTable() {
+  let table = '<div style="text-align:center; font-family:monospace; font-size:0.9em; line-height:1.8;">';
+  for (let i = 2; i <= 9; i++) {
+    let row = '';
+    for (let j = 2; j <= 9; j++) {
+      row += `${i}×${j}=${i*j}  `;
+    }
+    table += `<div>${row}</div>`;
+  }
+  table += '</div>';
+  showModal('🔢', 'Көбейту кестесі', table);
+}
+
+function showFormulas() {
+  showModal('📏', 'Негізгі формулалар', `
+    <div style="text-align:left; line-height:2;">
+      <b>📐 Геометрия:</b><br>
+      • Шаршы периметрі: P = 4 × a<br>
+      • Тіктөртбұрыш ауданы: S = a × b<br>
+      • Шеңбер ұзындығы: C = 2πr<br><br>
+      <b>🔢 Арифметика:</b><br>
+      • Пайыз: (бөлік / бүтін) × 100%<br>
+      • Орташа арифметика: қосынды / саны
+    </div>
+  `);
+}
+
+function askMathQuestion() {
+  showModal('❓', 'Есеп сұрау', `
+    <p style="margin-bottom:15px;">📝 Есебіңізді жазыңыз:</p>
+    <textarea class="text-input" id="mathQuestion" placeholder="Мысалы: 245 + 378 = ?" style="min-height:80px; resize:vertical;"></textarea>
+    <button class="btn btn-primary" onclick="submitMathQuestion()" style="margin-top:15px;">🚀 Жіберу</button>
+  `);
+}
+
+function submitMathQuestion() {
+  const question = document.getElementById('mathQuestion')?.value.trim();
+  if (!question) {
+    showModal('⚠️', 'Ескерту', 'Есепті жазыңыз!');
+    return;
+  }
+  showToast('🦊 Түлкі: Есебіңізді Айгүлге жібердім! Жауапты күтіңіз ✨');
+  closeModal();
+}
+
+function showStudyPlan() {
+  showModal('📅', 'Оқу жоспары үлгісі', `
+    <div style="text-align:left; line-height:1.8;">
+      <b>🌅 Таңертең (30 мин):</b><br>
+      • Жаңа тақырыпты оқу<br><br>
+      <b>🌞 Күндіз (20 мин):</b><br>
+      • Есеп шығару / жаттығу<br><br>
+      <b>🌙 Кешке (15 мин):</b><br>
+      • Өткенді қайталау + конспект
+      <br><br>
+      <i style="color:rgba(200,220,255,0.7);">💡 Кеңес: Аптасына 1 күн демалыс!</i>
+    </div>
+  `);
+}
+
+function showLearningGames() {
+  showModal('🎮', 'Ойын арқылы үйрену', `
+    <p>🧩 <b>Математикалық жұмбақтар:</b></p>
+    <ul style="text-align:left; margin-left:20px; line-height:1.8;">
+      <li>Сандарды ретімен орналастыр</li>
+      <li>Теңдеуді шешіп, есікті аш</li>
+      <li>Формуланы құрастыр (пазл)</li>
+    </ul>
+    <p style="margin-top:15px; color:#00c864;">✨ Жақында қосылады!</p>
+  `);
+}
+
+function showMotivation() {
+  const quotes = [
+    "🌟 'Білім — бұл ешқашан жоғалтпайтын қазына!'",
+    "💪 'Күн сайын 1% жақсарсаң, жыл соңында 37 есе күшті боласың!'",
+    "🚀 'Қателесу — бұл тоқтау емес, жаңа жол табу!'",
+    "✨ 'Сенің әр тырысқаның — болашағыңа салған инвестиция!'"
+  ];
+  const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+  showModal('💭', 'Мотивация', `
+    <div style="font-size:1.2em; text-align:center; padding:20px 0; color:#9370db;">
+      ${randomQuote}
+    </div>
+    <p style="text-align:center; color:rgba(200,220,255,0.7);">
+      Сенің қолыңнан келеді! 🦊✨
+    </p>
+  `);
+}
+
+function showFAQ() {
+  showModal('❓', 'Жиі сұралатын сұрақтар', `
+    <div style="text-align:left; line-height:2;">
+      <b>Q: Тестті ортасынан тоқтата аламын ба?</b><br>
+      A: Иә, 'Алдыңғы' түймесімен қайта оралыңыз.<br><br>
+      <b>Q: Нәтижені қайда көремін?</b><br>
+      A: Тест аяқталған соң автоматты түрде көрсетіледі.<br><br>
+      <b>Q: Мұғалім панеліне қалай кіремін?</b><br>
+      A: Жоғарғы оң жақтағы 'Мұғалім' → құпия сөз: teacher2024
+    </div>
+  `);
+}
+
+function showSettings() {
+  showModal('⚙️', 'Баптаулар', `
+    <p style="margin-bottom:15px;">🎨 <b>Дизайн:</b></p>
+    <div style="display:flex; gap:10px; margin-bottom:20px;">
+      <button class="helper-btn" style="background:rgba(100,150,255,0.3);">🌙 Түнгі режим ✓</button>
+      <button class="helper-btn" disabled>☀️ Күндізгі</button>
+    </div>
+    <p style="margin-bottom:15px;">🔔 <b>Хабарламалар:</b></p>
+    <div style="display:flex; gap:10px;">
+      <button class="helper-btn" style="background:rgba(0,200,100,0.2);">✅ Қосулы</button>
+      <button class="helper-btn" onclick="showToast('🔕 Хабарламалар өшірілді')">❌ Өшіру</button>
+    </div>
+  `);
+}
+
+function showContact() {
+  showModal('📞', 'Байланыс', `
+    <div style="text-align:center; line-height:2.5;">
+      <div>📧 <b>Email:</b> support@smarttest.kz</div>
+      <div>💬 <b>Telegram:</b> @smarttest_help</div>
+      <div>🌐 <b>Сайт:</b> smarttest.kz</div>
+      <br>
+      <i style="color:rgba(200,220,255,0.7);">
+        💡 Сұрағыңыз болса, жазыңыз — көмектесеміз! 🦊
+      </i>
+    </div>
+  `);
+}
+
+// ===== MODAL =====
+function showModal(icon, title, message) {
+  document.getElementById('modalContent').innerHTML = `<span style="font-size:3em; display:block; margin-bottom:10px;">${icon}</span>
+    <h3 style="margin-bottom:10px; color:#fff;">${title}</h3>
+    <p style="color:rgba(200,220,255,0.7); margin-bottom:25px;">${message}</p>
+    <button class="btn btn-primary" onclick="closeModal()">Түсіндім ✓</button>`;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); }
+document.getElementById('modalOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#9370db','#4169e1','#87ceeb','#7b68ee','#e6e6ff','#ffd700'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (Math.random() * 8 + 5) + 'px';
+    piece.style.height = (Math.random() * 8 + 5) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 4000);
+}
+
+// ===== KEYBOARD =====
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.getElementById('teacher').classList.contains('active')) loginTeacher();
+});
+</script>
+</body>
+</html>
